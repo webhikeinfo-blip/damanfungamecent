@@ -1,0 +1,8 @@
+.env
+.env.*
+logs/
+*.zip
+*.sql
+*.sql.gz
+*.tar.gz
+.git

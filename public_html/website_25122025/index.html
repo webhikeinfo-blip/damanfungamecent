@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" class="home-one">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="DAMAN - Fun Gaming Center" />
+  <meta name="keywords" content="DAMAN - Fun Gaming Center" />
+  <meta name="robots" content="INDEX,FOLLOW" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Title -->
+  <title>
+    DAMAN - Fun Gaming Center | Fun gaming at Pammal | Fun gaming at Chennai
+  </title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/images/logo/Daman-Logo.png" />
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <!-- aos -->
+  <link rel="stylesheet" href="assets/css/aos.css" />
+  <!-- Swiper -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+  <!-- Magnific -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+  <!-- Satoshi -->
+  <link rel="stylesheet" href="assets/css/satoshi.css" />
+  <!-- Main css -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* Language Toggle Styles */
+    .lang-switch {
+      cursor: pointer;
+      font-weight: 500;
+      /* Matching font-weight of other header items */
+      margin-left: 20px;
+      color: rgba(255, 255, 255, 0.7);
+      /* Match bg-white-13 opacity look roughly */
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-switch span {
+      padding: 2px 5px;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .lang-switch span:hover {
+      color: #fff;
+    }
+
+    .lang-switch span.active {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .lang-ta{
+      font-size: 0.9em;
+    }
+
+    /* Visibility Logic */
+    body.lang-ta .lang-en {
+      display: none !important;
+    }
+
+    body:not(.lang-ta) .lang-ta {
+      display: none !important;
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const langSwitch = document.getElementById('lang-switch');
+      const enBtn = document.getElementById('lang-en-btn');
+      const taBtn = document.getElementById('lang-ta-btn');
+      const body = document.body;
+
+      // Check local storage
+      const currentLang = localStorage.getItem('site-lang') || 'en';
+      if (currentLang === 'ta') {
+        body.classList.add('lang-ta');
+        updateActiveEndpoint('ta');
+      } else {
+        updateActiveEndpoint('en');
+      }
+
+      function updateActiveEndpoint(lang) {
+        if (lang === 'ta') {
+          taBtn.classList.add('active');
+          enBtn.classList.remove('active');
+        } else {
+          enBtn.classList.add('active');
+          taBtn.classList.remove('active');
+        }
+      }
+
+      enBtn.addEventListener('click', () => {
+        body.classList.remove('lang-ta');
+        localStorage.setItem('site-lang', 'en');
+        updateActiveEndpoint('en');
+      });
+
+      taBtn.addEventListener('click', () => {
+        body.classList.add('lang-ta');
+        localStorage.setItem('site-lang', 'ta');
+        updateActiveEndpoint('ta');
+      });
+    });
+  </script>
+</head>
+
+<body>
+  <!--==================== Preloader Start ====================-->
+  <div class="preloader">
+    <div class="cssload-loading"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <!--==================== Preloader End ====================-->
+
+  <!-- ========================== Settings Panel start ==================================== -->
+  <!-- <div class="settings-panel position-fixed top-50 translate-middle-y tw-z-999 d-flex align-items-center">
+  <button type="button"
+    class="settings-button tw-w-12 tw-h-12 bg-main-600 text-white hover-bg-main-800 tw-duration-100 d-flex justify-content-center align-items-center">
+    <i class="ph-fill ph-gear-six setting-icon tw-text-2xl tw-leading-none animation-rotate tw-w-6 tw-h-6"></i>
+    <i class="ph-bold ph-x close-icon tw-text-2xl tw-leading-none tw-w-6 tw-h-6"></i>
+  </button>
+
+  <div class="settings-panel__content bg-white tw-px-6 tw-py-13 d-flex flex-column tw-gap-10 scroll-sm overflow-y-auto">
+    <div class="d-flex flex-column tw-gap-10">
+      <div class="">
+        <h6 class="settings-panel__title text-center tw-mb-6 text-uppercase">
+          Cursor
+        </h6>
+        <div class="settings-panel__buttons cursor__buttons d-flex tw-gap-4">
+          <button type="button"
+            class="settings-panel__button cursor-animate bg-main-two-600 hover-bg-main-600 tw-duration-300 text-white tw-text-base tw-py-305 tw-px-3 fw-medium active-scale-094 flex-grow-1 active">
+            Animate
+          </button>
+          <button type="button"
+            class="settings-panel__button cursor-default bg-main-two-600 hover-bg-main-600 tw-duration-300 text-white tw-text-base tw-py-305 tw-px-3 fw-medium active-scale-094 flex-grow-1">
+            Default
+          </button>
+        </div>
+      </div>
+      <div class="">
+        <h6 class="settings-panel__title text-center tw-mb-6 text-uppercase">
+          Direction
+        </h6>
+        <div class="settings-panel__buttons d-flex tw-gap-4">
+          <button type="button"
+            class="settings-panel__button direction-ltr bg-main-two-600 hover-bg-main-600 tw-duration-300 text-white tw-text-base tw-py-305 tw-px-3 fw-medium active-scale-094 flex-grow-1 active">
+            LTR
+          </button>
+          <button type="button"
+            class="settings-panel__button direction-rtl bg-main-two-600 hover-bg-main-600 tw-duration-300 text-white tw-text-base tw-py-305 tw-px-3 fw-medium active-scale-094 flex-grow-1">
+            RTL
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+  <!-- ========================== Settings Panel end ==================================== -->
+
+  <!--==================== Overlay Start ====================-->
+  <div class="overlay"></div>
+  <!--==================== Overlay End ====================-->
+
+  <!--==================== Sidebar Overlay End ====================-->
+  <div class="side-overlay"></div>
+  <!--==================== Sidebar Overlay End ====================-->
+
+  <!-- Custom Toast Message start -->
+  <div id="toast-container"></div>
+  <!-- Custom Toast Message End -->
+
+  <!-- ==================== Scroll to Top End Here ==================== -->
+  <div class="progress-wrap">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+  </div>
+  <!-- ==================== Scroll to Top End Here ==================== -->
+
+  <!-- Custom Cursor Start -->
+  <div class="cursor"></div>
+  <span class="dot"></span>
+  <!-- Custom Cursor End -->
+
+  <!-- ==================== Mobile Menu Start Here ==================== -->
+  <div
+    class="mobile-menu d-lg-none d-block scroll-sm position-fixed bg-white tw-w-300-px tw-h-screen overflow-y-auto tw-p-6 tw-z-999 tw--translate-x-full tw-pb-68">
+    <button type="button"
+      class="close-button position-absolute tw-end-0 top-0 tw-me-2 tw-mt-2 tw-w-605 tw-h-605 rounded-circle d-flex justify-content-center align-items-center text-neutral-900 bg-neutral-200 hover-bg-neutral-900 hover-text-white">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div class="mobile-menu__inner">
+      <a href="index.html" class="mobile-menu__logo">
+        <img src="assets/images/logo/Daman-Logo.png" alt="Logo" />
+      </a>
+      <div class="mobile-menu__menu">
+        <!-- Nav menu Start -->
+        <ul class="nav-menu d-lg-flex align-items-center nav-menu--mobile d-block tw-mt-8">
+          <li class="nav-menu__item activePage">
+            <a href="index.html"
+              class="nav-menu__link hover--translate-y-1 text-heading tw-py-9 fw-semibold w-100">
+              <span class="lang-en">Home</span>
+              <span class="lang-ta">முகப்பு</span>
+            </a>
+          </li>
+        </ul>
+        <!-- Nav menu End  -->
+      </div>
+      <a href="#"
+        class="btn btn-main-two hover-style-two button--stroke d-sm-none d-inline-flex align-items-center justify-content-center tw-gap-5 group active--translate-y-2 tw-px-8 rounded-pill tw-mt-6"
+        data-block="button">
+        <span class="button__flair"></span>
+        <span class="button__label">
+          <span class="lang-en">Sign Up Now</span>
+          <span class="lang-ta">இப்போதே பதிவு செய்யுங்கள்</span>
+        </span>
+      </a>
+    </div>
+  </div>
+  <!-- ==================== Mobile Menu End Here ==================== -->
+
+  <div id="smooth-wrapper">
+    <!-- ========================== Top Header Start ============================== -->
+    <div class="bg-main-600 tw-py-205">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-8 text-center text-md-start">
+            <p class="text-white bg-white-13 d-inline-block tw-py-1 tw-px-5 rounded-pill fw-normal mb-0">
+              <span class="lang-en">Exciting games ranging from 5 minutes to 10 hours are waiting for you!</span>
+              <span class="lang-ta">5 நிமிடங்கள் முதல் 10 மணிநேரம் வரையிலான அற்புதமான விளையாட்டுகள் உங்களுக்காக காத்திருக்கின்றன!</span>
+            </p>
+          </div>
+          <div class="col-md-4 d-flex justify-content-center justify-content-md-end align-items-center">
+            <h5 class="mb-0 d-flex align-items-center">
+              <img src="assets/images/icons/phone.svg" alt="" class="text-white" />
+              <a href="tel:+916369946682" class="text-white d-inline-block tw-py-1 tw-px-3 fw-normal"
+                target="_blank">+91 63699 46682</a>
+            </h5>
+            <div id="lang-switch" class="lang-switch">
+              <span id="lang-en-btn" class="active">EN</span> |
+              <span id="lang-ta-btn">TA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ========================== Top Header End ============================== -->
+
+    <!-- ==================== Header Start Here ==================== -->
+    <header class="header bg-white transition-all">
+      <div class="container container-two">
+        <nav class="d-flex align-items-center justify-content-between position-relative">
+          <!-- Logo Start -->
+          <div class="logo">
+            <a href="index.html" class="link hover--translate-y-1 active--translate-y-scale-9">
+              <img src="assets/images/logo/Daman-Logo.png" alt="Logo" class="max-w-388-px" />
+            </a>
+          </div>
+          <!-- Logo End  -->
+
+          <!-- Menu Start  -->
+          <div class="header-menu d-lg-block d-none">
+            <!-- Nav menu Start -->
+            <ul class="nav-menu d-lg-flex align-items-center tw-gap-14">
+              <!--<li class="nav-menu__item activePage">
+                  <a
+                    href="index.html"
+                    class="nav-menu__link hover--translate-y-1 text-heading tw-py-9 fw-semibold w-100"
+                    >Home</a
+                  >
+                </li>
+                <li class="nav-menu__item">
+                  <a
+                    href="index.html#fungames"
+                    class="nav-menu__link hover--translate-y-1 text-heading tw-py-9 fw-semibold w-100"
+                    >Fun Games</a
+                  >
+                </li>
+                <li class="nav-menu__item">
+                  <a
+                    href="index.html"
+                    class="nav-menu__link hover--translate-y-1 text-heading tw-py-9 fw-semibold w-100"
+                    >About us</a
+                  >
+                </li>
+                <li class="nav-menu__item">
+                  <a
+                    href="index.html"
+                    class="nav-menu__link hover--translate-y-1 text-heading tw-py-9 fw-semibold w-100"
+                    >Contact</a
+                  >
+                </li>-->
+            </ul>
+            <!-- Nav menu End  -->
+          </div>
+          <!-- Menu End  -->
+
+          <!-- Header Right start -->
+          <!-- <div class="d-flex align-items-center tw-gap-6">
+                <a href="#"
+                    class="hover--translate-y-1 active--translate-y-scale-9 btn btn-main-two hover-style-two button--stroke d-sm-inline-flex d-none align-items-center justify-content-center tw-gap-5 group active--translate-y-2 tw-px-9 rounded-pill tw-py-4 fw-semibold"
+                    data-block="button">
+                    <span class="button__flair"></span>
+                    <span class="button__label">Sign Up Now</span>
+                </a>
+                <button type="button" class="toggle-mobileMenu leading-none d-lg-none text-neutral-800 tw-text-9">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div> -->
+          <!-- Header Right End  -->
+        </nav>
+      </div>
+    </header>
+    <!-- ==================== Header End Here ==================== -->
+
+    <div id="smooth-content" class="tw-pb-15">
+      <!-- ============================== Top Features Section start ============================== -->
+      <div class="bg-white border-top border-neutral-100 tw-py-4 common-shadow-one">
+        <div class="container">
+          <div class="top-features-slider overflow-hidden left-right-gradient position-relative">
+            <div class="d-flex align-items-center tw-gap-4">
+              <img src="assets/images/icons/pink-star.gif" alt="Icon" />
+              <span class="text-danger fw-medium tw-text-6">
+                <span class="lang-en">Flash News : Christmas and New Year 2026 offers are now live! Hurry and visit us
+                  to enjoy exciting games and make your day unforgettable.</span>
+                <span class="lang-ta">ஃபிளாஷ் செய்தி : கிறிஸ்துமஸ் மற்றும் புத்தாண்டு 2026 சலுகைகள் இப்போது நேரலையில்!
+                  அற்புதமான விளையாட்டுகளை மகிழ்வதற்கும் உங்கள் நாளை மறக்கமுடியாததாக மாற்றுவதற்கும் உடனே வருகை
+                  தாருங்கள்.</span>
+              </span>
+            </div>
+            <div class="d-flex align-items-center tw-gap-4">
+              <img src="assets/images/icons/pink-star.gif" alt="Icon" />
+              <span class="text-danger fw-medium tw-text-6">
+                <span class="lang-en">Flash News : Christmas and New Year 2026 offers are now live! Hurry and visit us
+                  to enjoy exciting games and make your day unforgettable.</span>
+                <span class="lang-ta">ஃபிளாஷ் செய்தி : கிறிஸ்துமஸ் மற்றும் புத்தாண்டு 2026 சலுகைகள் இப்போது நேரலையில்!
+                  அற்புதமான விளையாட்டுகளை மகிழ்வதற்கும் உங்கள் நாளை மறக்கமுடியாததாக மாற்றுவதற்கும் உடனே வருகை
+                  தாருங்கள்.</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ============================== Top Features Section end ============================== -->
+
+      <!-- ============================= Banner Section Start ============================== -->
+      <section class="banner tw-py-80-px overflow-hidden section-bg-three position-relative">
+        <img src="assets/images/shapes/sqaure_shape.png" alt="Shape"
+          class="position-absolute top-0 tw-end-0 tw-me-12-percent" />
+
+        <div class="container max-w-1400-px">
+          <div class="row gy-2 align-items-center">
+            <div class="col-lg-6">
+              <div class="">
+                <h1 class="splitTextStyleOne fw-light tw-leading-104">
+                  <span class="d-inline-block">
+                    <span class="lang-en">Welcome to</span>
+                    <span class="lang-ta">வரவேற்கிறோம்</span>
+                  </span>
+                  <span class="d-inline-block fw-semibold">
+                    <span class="lang-en">the World of Endless</span>
+                    <span class="lang-ta">முடிவற்ற விளையாட்டு</span>
+                  </span>
+                  <span class="d-inline-block fw-semibold">
+                    <span class="lang-en">Gaming Fun!</span>
+                    <span class="lang-ta">வேடிக்கைகளின் உலகத்திற்கு!</span>
+                  </span>
+                </h1>
+                <p class="text-neutral-500 tw-text-lg max-w-500-px fw-medium tw-mt-8 splitTextStyleOne">
+                  <span class="lang-en">Step into an exciting universe where fun never ends! Our game platform brings
+                    you a wide range of games – from fast-paced racing and thrilling adventures to brain-teasing puzzles
+                    and fun learning games for kids. Whether you're a casual gamer or a pro, there’s something here for
+                    everyone.</span>
+                  <span class="lang-ta">வேடிக்கை ஒருபோதும் முடிவடையாத ஒரு அற்புதமான பிரபஞ்சத்தில் அடியெடுத்து
+                    வைத்திடுங்கள்! எங்கள் விளையாட்டு தளம் உங்களுக்குப் பரந்த அளவிலான விளையாட்டுகளைக் கொண்டுவருகிறது -
+                    வேகமான பந்தயங்கள் மற்றும் சிலிர்ப்பான சாகசங்கள் முதல் மூளையைத் தூண்டும் புதிர்கள் மற்றும்
+                    குழந்தைகளுக்கான வேடிக்கையான கற்றல் விளையாட்டுகள் வரை. நீங்கள் சாதாரண விளையாட்டாளராக இருந்தாலும் சரி
+                    அல்லது நிபுணராக இருந்தாலும் சரி, இங்கே அனைவருக்கும் ஏதோ ஒன்று இருக்கிறது.</span>
+                </p>
+                <p class="text-neutral-500 tw-text-lg max-w-500-px fw-medium tw-mt-8 splitTextStyleOne">
+                  <span class="lang-en">Discover new challenges, unlock achievements, and compete with players from
+                    around the world. Our games are designed to be easy to play, highly engaging, and regularly updated
+                    with fresh content to keep you entertained.</span>
+                  <span class="lang-ta">புதிய சவால்களைக் கண்டறியுங்கள், சாதனைகளைத் திறந்திடுங்கள், மற்றும் உலகம்
+                    முழுவதிலும் உள்ள வீரர்களுடன் போட்டியிடுங்கள். எங்கள் விளையாட்டுகள் விளையாடுவதற்கு எளிதாகவும்,
+                    மிகவும் ஈர்க்கக்கூடியதாகவும், உங்களை மகிழ்விப்பதற்காகப் புதிய உள்ளடக்கத்துடன் தொடர்ந்து
+                    புதுப்பிக்கப்படுவதாகவும் வடிவமைக்கப்பட்டுள்ளன.</span>
+                </p>
+
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="position-relative tw-pb-8">
+                <div class="position-relative z-1">
+                  <img src="assets/images/thumbs/banner-img.png" alt="" data-aos="zoom-in"
+                    data-aos-anchor-placement="top-bottom" data-aos-duration="1000" />
+                </div>
+
+                <!-- Experience -->
+                <div
+                  class="bg-main-600 tw-p-12 tw-pe-6 d-inline-block tw-rounded-xl clip-path-one position-absolute bottom-0 tw-end-0 z-1 tw--me-70-px tw-mb-205"
+                  data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="900">
+                  <h2 class="text-white counter">10+</h2>
+                  <span class="text-white">
+                    <span class="lang-en">Exciting Games</span>
+                    <span class="lang-ta">அற்புதமான விளையாட்டுகள்</span>
+                  </span>
+                </div>
+                <!-- Experience -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ============================= Banner Section End ============================== -->
+
+      <!-- ============================ brand slider start =========================== -->
+
+      <!-- ============================ brand slider end =========================== -->
+
+      <!-- ========================== About section start ============================= -->
+
+      <!-- ========================== About section End ============================= -->
+
+      <!-- =========================== Roadmap section start ========================== -->
+      <section class="py-120 section-bg-one">
+        <div class="container max-w-1440-px">
+          <!-- what we do Start -->
+          <div class="bg-main-two-600 tw-rounded-3xl overflow-hidden position-relative" id="roadmap-section">
+            <div class="p-5">
+              <div class="d-flex flex-xl-nowrap flex-wrap gap-5">
+                <div class="col-lg-4 col-12">
+                  <div class="pt-120 tw-pb-1 position-relative">
+                    <img src="assets/images/shapes/curve-arrow-white.png" alt="Arrow"
+                      class="position-absolute top-0 tw-end-0 animate__wobble__two" />
+
+
+                    <h3 class="splitTextStyleOne fw-light tw-leading-104 text-white tw-mb-6">
+                      <span class="d-inline-block fw-semibold">
+                        <span class="lang-en">Why you’ll love playing here:</span>
+                        <span class="lang-ta">நீங்கள் ஏன் இங்கே விளையாட விரும்புவீர்கள்:</span>
+                      </span>
+                    </h3>
+                    <p class="splitTextStyleOne text-neutral-400 max-w-432-px">
+                      <span class="lang-en">Whether you have 5 minutes or 5 hours, we’ve got the perfect game waiting
+                        for you. So what are you waiting for? Start playing and let the fun begin!</span>
+                      <span class="lang-ta">உங்களிடம் 5 நிமிடங்கள் இருந்தாலும் அல்லது 5 மணிநேரம் இருந்தாலும்,
+                        உங்களுக்காகக் காத்திருக்கும் சரியான விளையாட்டு எங்களிடம் உள்ளது. எனவே எதற்காகக்
+                        காத்திருக்கிறீர்கள்? விளையாடத் தொடங்குங்கள், வேடிக்கை தொடங்கட்டும்!</span><br />
+                    </p>
+
+                    <h5 class="splitTextStyleOne fw-light tw-leading-104 text-white tw-mb-6 mt-3">
+                      <span class="d-inline-block fw-semibold">
+                        <span class="lang-en">Your next favorite game is just a click away.</span>
+                        <span class="lang-ta">உங்களுக்குப் பிடித்த அடுத்த விளையாட்டு ஒரு கிளிக் தூரத்தில் உள்ளது.</span>
+                      </span>
+                    </h5>
+
+                    <p class="splitTextStyleOne text-neutral-400 max-w-432-px">
+                      <span class="lang-en">Play now. Play more. Play happy!</span>
+                      <span class="lang-ta">இப்போதே விளையாடுங்கள். அதிகமாக விளையாடுங்கள். மகிழ்ச்சியாக
+                        விளையாடுங்கள்!</span>
+                    </p>
+                    <div class="d-flex tw-gap-3 flex-wrap">
+                      <div
+                        class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-main-600 tw-mt-705">
+                        <span
+                          class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">01</span>
+
+                        <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                          <span class="lang-en">Huge variety of games – action,arcade,VR, Video Game strategy &
+                            more</span>
+                          <span class="lang-ta">பெருமளவிலான விளையாட்டுகள் - ஆக்ஷன், ஆர்கேட், விஆர், வீடியோ கேம் உத்தி &
+                            பல</span>
+                        </h6>
+                      </div>
+
+                      <div
+                        class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-dark-deep tw--mt-8-px">
+                        <span
+                          class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">02</span>
+
+                        <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                          <span class="lang-en">Online Multiplayer support – play with friends anytime</span>
+                          <span class="lang-ta">ஆன்லைன் மல்டிபிளேயர் ஆதரவு - எந்த நேரத்திலும் நண்பர்களுடன்
+                            விளையாடுங்கள்</span>
+                        </h6>
+                      </div>
+
+                      <div
+                        class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-sky-deep tw-mt-505">
+                        <span
+                          class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">03</span>
+
+                        <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                          <span class="lang-en">Regular updates – new games added every week</span>
+                          <span class="lang-ta">வழக்கமான புதுப்பிப்புகள் - ஒவ்வொரு வாரமும் புதிய விளையாட்டுகள்
+                            சேர்க்கப்படுகின்றன</span>
+                        </h6>
+                      </div>
+
+                      <div
+                        class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-dark-deep tw--mt-28-px">
+                        <span
+                          class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">04</span>
+
+                        <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                          <span class="lang-en">User-friendly interface – simple and smooth experience</span>
+                          <span class="lang-ta">பயனர் நட்பு இடைமுகம் - எளிய மற்றும் மென்மையான அனுபவம்</span>
+                        </h6>
+                      </div>
+
+                    </div>
+
+
+                    <div class="tw-mt-11 d-flex align-items-center tw-gap-42-px flex-wrap">
+
+                      <div class="" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="800">
+
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-12">
+                  <div class="d-flex tw-gap-3 flex-wrap">
+                    <h6 class="tw-text-base text-white tw-mt-4 fw-medium mx-auto">
+                      <video width="100%" controls autoplay muted loop playsinline>
+                        <source src="assets/images/web.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+
+                    </h6>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-12">
+                  <div class="d-flex tw-gap-3 flex-wrap">
+
+
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-dark-deep tw-mt-8">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">05</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">No downloads required – play instantly</span>
+                        <span class="lang-ta">பதிவிறக்கங்கள் தேவையில்லை - உடனடியாக விளையாடுங்கள்</span>
+                      </h6>
+                    </div>
+
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-pink tw--mt-8-px">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">06</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">Perfect for all age groups – kids, teens & adults</span>
+                        <span class="lang-ta">அனைத்து வயதுப் பிரிவினருக்கும் ஏற்றது - குழந்தைகள், பதின்மவயதினர் &
+                          பெரியவர்கள்</span>
+                      </h6>
+                    </div>
+
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-main-600 tw-mt-4">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">07</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">20000+ Video Games</span>
+                        <span class="lang-ta">20000+ வீடியோ கேம்கள்</span>
+                      </h6>
+                    </div>
+
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-sky-deep tw--mt-28-px">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">08</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">3D Videos</span>
+                        <span class="lang-ta">3D வீடியோக்கள்</span>
+                      </h6>
+                    </div>
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-pink tw--mt-8-px">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">09</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">VR / PS5 Games</span>
+                        <span class="lang-ta">VR / PS5 விளையாட்டுகள்</span>
+                      </h6>
+                    </div>
+                    <div
+                      class="ball text-center rounded-circle tw-w-180-px tw-h-180-px tw-w-180-px d-flex flex-column justify-content-center align-items-center position-relative animation-item bg-dark-deep tw-mt-8">
+                      <span
+                        class="tw-h-6 tw-w-6 bg-sky rounded-circle text-white fw-medium tw-text-xs d-flex justify-content-center align-items-center position-absolute top-0 tw-start-0 tw-mt-6 tw-ms-2">10</span>
+
+                      <h6 class="tw-text-base text-white tw-mt-4 fw-medium max-w-118-px mx-auto">
+                        <span class="lang-en">Birthday and Wedding Anniversary Available</span>
+                        <span class="lang-ta">பிறந்தநாள் மற்றும் திருமண ஆண்டுவிழா கிடைக்கும்</span>
+                      </h6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tw-pb-1">
+              <img src="assets/images/shapes/curve-line.png" alt="" class="w-100" />
+            </div>
+          </div>
+          <!-- what we do end -->
+
+
+        </div>
+      </section>
+      <!-- =========================== Roadmap section End ========================== -->
+
+      <!-- =============================== Offer section start ============================== -->
+
+
+
+
+      <!-- =============================== Choose Us section start ============================ -->
+      <section class="py-120 overflow-hidden" id="fungames">
+        <div class="container">
+          <div class="row gy-4 gx-5">
+            <div class="col-lg-4 d-sm-block d-none">
+              <div class="tw-ps-8 position-relative z-1 overflow-hidden" id="box-wrapper">
+                <img src="assets/images/thumbs/choose-us-img.png" alt="Image"
+                  class="w-100 h-100 object-fit-cover tw-rounded-3xl" />
+
+
+
+
+
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="ps-lg-5">
+                <span
+                  class="tw-py-1 tw-px-705 bg-main-600 text-white tw-text-sm fw-bold text-capitalize rounded-pill tw-mb-205">
+                  <span class="lang-en">Fun Games</span>
+                  <span class="lang-ta">வேடிக்கையான விளையாட்டுகள்</span>
+                </span>
+                <div class="max-w-672-px">
+                  <h3 class="fw-light tw-leading-104 cursor-big tw-mb-9 d-flex gap-2">
+                    <span class="splitTextStyleOne d-inline-block fw-medium">
+                      <span class="fw-semibold">
+                        <span class="lang-en">Soft Play area game</span>
+                        <span class="lang-ta">சாஃப்ட் ப்ளே ஏரியா கேம்</span>
+                      </span>
+                      ...
+
+                    </span>
+                  </h3>
+                  <p class="splitTextStyleOne text-neutral-600 max-w-500-px">
+                    &nbsp; </p>
+                </div>
+
+                <div class="tw-mt-10">
+                  <div class="row gy-4">
+                    <div class="col-6" data-aos="fade-up" data-aos-anchor-placement="top-bottom"
+                      data-aos-duration="600">
+                      <div
+                        class="bg-neutral-50 tw-ps-705 tw-pe-4 tw-py-9 border border-neutral-50 hover-border-main-600 tw-rounded-lg tw-duration-300">
+                        <h6 class="tw-mb-2">
+                          <span class="lang-en">Expertise</span>
+                          <span class="lang-ta">நிபுணத்துவம்</span>
+                        </h6>
+                        <p class="text-neutral-500">
+                          <span class="lang-en">Online Multiplayer support – play with friends anytime</span>
+                          <span class="lang-ta">ஆன்லைன் மல்டிபிளேயர் ஆதரவு - எந்த நேரத்திலும் நண்பர்களுடன் விளையாடுங்கள்</span>
+
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-6" data-aos="fade-up" data-aos-anchor-placement="top-bottom"
+                      data-aos-duration="600">
+                      <div
+                        class="bg-neutral-50 tw-ps-705 tw-pe-4 tw-py-9 border border-neutral-50 hover-border-main-600 tw-rounded-lg tw-duration-300">
+                        <h6 class="tw-mb-2">
+                          <span class="lang-en">Specialization</span>
+                          <span class="lang-ta">சிறப்பு</span>
+                        </h6>
+                        <p class="text-neutral-500">
+                          <span class="lang-en">User-friendly interface – simple and smooth experience</span>
+                          <span class="lang-ta">பயனர் நட்பு இடைமுகம் - எளிய மற்றும் மென்மையான அனுபவம்</span>
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center tw-gap-505 tw-mt-8" data-aos="fade-up"
+                  data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+                  <h3 class="h1 text-main-600 d-inline-flex align-items-center tw-gap-4">
+                    1.3k
+                  </h3>
+                  <h3 class="fw-light tw-leading-104 cursor-big tw-m-1 d-flex gap-2">
+                    <span class="splitTextStyleOne d-inline-block fw-medium">
+                      <span class="fw-semibold">
+                        <span class="lang-en">Happy Customers</span>
+                        <span class="lang-ta">மகிழ்ச்சியான வாடிக்கையாளர்கள்</span>
+                      </span>
+                      ...
+
+                    </span>
+                  </h3>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- =============================== Choose Us section end ============================== -->
+
+      <!-- ================================== Show-case section start ========================== -->
+      <section class="show-case py-120 bg-main-two-600 overflow-hidden">
+        <div class="max-w-602-px mx-auto text-center tw-mb-15">
+          <span
+            class="tw-py-1 tw-px-705 bg-main-600 text-white tw-text-sm fw-medium text-capitalize rounded-pill tw-mb-205">
+            <span class="lang-en">Showcase</span>
+            <span class="lang-ta">கண்காட்சி</span>
+          </span>
+          <h3 class="fw-light tw-leading-104 tw-mb-9 text-white">
+            <span class="splitTextStyleOne d-inline-block fw-medium">
+              <span class="fw-semibold">
+                <span class="lang-en">Fun in Play </span>
+                <span class="lang-ta">விளையாட்டில் வேடிக்கை,</span>
+              </span><br>
+              <span class="fw-semibold">
+                <span class="lang-en">Enjoy the most!</span>
+                <span class="lang-ta">அதிகம் ரசித்திடுங்கள்!</span>
+              </span>
+            </span>
+          </h3>
+        </div>
+
+        <div class="show-case-slider swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img1.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img2.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img3.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img6.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img4.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img61.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img3.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img41.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img2.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img5.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img51.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img56.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img7.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="600">
+              <div class="group-item">
+                <div class="position-relative">
+                  <a href="#" class="w-100 h-100 tw-max-h-410-px overflow-hidden tw-rounded-28-px">
+                    <img src="assets/images/thumbs/show-case-img8.png" alt="Image"
+                      class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                  </a>
+                  <a href="#"
+                    class="tw-w-15 tw-h-15 d-flex justify-content-center align-items-center rounded-circle bg-white tw-text-2xl hover-bg-main-600 hover-text-white hover--translate-y-1 active--translate-y-scale-9 position-absolute top-0 tw-end-0 tw-me-8 tw-mt-8 hidden opacity-0 group-hover-item-opacity-1 group-hover-item-visible tw-scale-04 group-hover-item-scale-1">
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================== Show-case section End ========================== -->
+
+      <!-- ============================ Testimonials section start ============================= -->
+
+
+      <div class="container">
+
+
+        <div class="d-flex tw-gap-6 testimonials-item-wrapper flex-wrap">
+          <!-- Testimonials Item Start -->
+
+          <!-- Testimonials Item End -->
+
+          <!-- Testimonials Item Start -->
+
+          <!-- Testimonials Item End -->
+
+          <!-- Testimonials Item Start -->
+
+          <!-- Testimonials Item End -->
+        </div>
+      </div>
+      </section>
+      <!-- ============================ Testimonials section End ============================= -->
+
+      <div class="position-relative z-1">
+        <img src="assets/images/shapes/shape-image.png" alt="Shape"
+          class="position-absolute w-100 tw-start-0 bottom-0 z-n1" />
+        <!-- ===================================== Blog section start ============================== -->
+        <section class="blog">
+          <div class="container">
+            <div class="bg-white common-shadow-five py-120 tw-px-90-px">
+              <span class="line w-0 tw-h-2 bg-main-600 tw-mb-4"></span>
+
+
+              <!-- Blog items start -->
+              <div class="row gy-4">
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="200">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img1.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+                    <h5 class="tw-mt-4">
+                      <a class="hover-text-main-600 line-clamp-1 tw-mb-3 hover--translate-y-1">
+                        <span class="lang-en">Soft Play area game</span>
+                        <span class="lang-ta">சாஃப்ட் ப்ளே ஏரியா கேம்</span>
+                      </a>
+                    </h5>
+                  </div>
+                </div>
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="400">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img2.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+                    <h5 class="tw-mt-4">
+                      <a class="hover-text-main-600 line-clamp-1 tw-mb-3 hover--translate-y-1">
+                        <span class="lang-en">Arcade Games</span>
+                        <span class="lang-ta">ஆர்கேட் விளையாட்டுகள்</span>
+                      </a>
+                    </h5>
+
+                  </div>
+                </div>
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="400">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img7.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+
+                  </div>
+                </div>
+
+                <span class="line w-0 tw-h-2 bg-main-600 tw-mb-4"></span>
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="200">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img5.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+                    <h5 class="tw-mt-4">
+                      <a class="hover-text-main-600 line-clamp-1 tw-mb-3 hover--translate-y-1">
+                        <span class="lang-en">3D Video game</span>
+                        <span class="lang-ta">3D வீடியோ கேம்</span>
+                      </a>
+                    </h5>
+
+                  </div>
+                </div>
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="200">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img8.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+                    <h5 class="tw-mt-4">
+                      <a class="hover-text-main-600 line-clamp-2 tw-mb-3 hover--translate-y-1">
+                        <span class="lang-en">Birthday and Wedding<br />Anniversary celebration</span>
+                        <span class="lang-ta">பிறந்தநாள் மற்றும் திருமண<br />ஆண்டுவிழா கொண்டாட்டம்</span>
+                      </a>
+                    </h5>
+
+                  </div>
+                </div>
+                <div class="col-sm-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-duration="400">
+                  <div class="group-item">
+                    <a class="w-100 h-100 overflow-hidden">
+                      <img src="assets/images/thumbs/blog-img6.png" alt="Blog Image"
+                        class="w-100 h-100 object-fit-cover group-hover-item-scale-12 tw-duration-300" />
+                    </a>
+                    <div class="tw-mt-7 d-flex align-items-center tw-gap-5 flex-wrap">
+
+                    </div>
+                    <h5 class="tw-mt-4">
+                      <a class="hover-text-main-600 line-clamp-1 tw-mb-3 hover--translate-y-1">
+                        <span class="lang-en">VR / PS5 Games</span>
+                        <span class="lang-ta">VR / PS5 விளையாட்டுகள்</span>
+                      </a>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+              <!-- Blog items end -->
+            </div>
+          </div>
+        </section>
+        <!-- ===================================== Blog section End ============================== -->
+        <!-- ============================ Cta section start ========================== -->
+        <section class="cta py-md-0 py-5">
+          <div class="container">
+            <div class="row gy-4 align-items-center">
+              <div class="col-md-6 d-md-block d-none">
+                <div class="pe-lg-2">
+                  <div class="position-relative">
+                    <img src="assets/images/thumbs/model-img.png" alt="Model" />
+                    <img src="assets/images/shapes/arrow-right-curve.png" alt="Arrow shape"
+                      class="position-absolute top-0 tw-end-0 tw-mt-160-px animate__wobble__two" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="ps-lg-4 max-w-532-px">
+                  <span class="tw-py-1 tw-px-705 bg-main-600 text-white tw-text-sm fw-bold text-capitalize rounded-pill tw-mb-205">
+                    <span class="lang-en">Video Games</span>
+                    <span class="lang-ta">வீடியோ கேம்கள்</span>
+                  </span>
+                  <h3 class="splitTextStyleOne fw-light tw-leading-104 tw-mb-5 d-flex gap-2">
+                    <span class="d-inline-block fw-semibold">
+                      <span class="lang-en">Your next favorite game is just a click away.</span>
+                      <span class="lang-ta">உங்களுக்குப் பிடித்த அடுத்த விளையாட்டு ஒரு கிளிக் தூரத்தில் உள்ளது.</span>
+                    </span>
+                  </h3>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============================ Cta section End ========================== -->
+      </div>
+
+      <!-- ==================== Footer Start Here ==================== -->
+      <footer class="footer bg-black position-relative z-1 mt-auto tw-pt-16 overflow-hidden">
+
+
+        <div class="py-120">
+          <div class="container container-two">
+            <div class="row g-5">
+
+              <div class="col-lg-9 col-sm-6 col-xs-6" data-aos="fade-up" data-aos-duration="1200">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.007069952193!2d80.13989777575559!3d12.971399214881307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0b68a507f1%3A0x341da252fc186800!2sDAMAN%20FUN%20GAME%20CENTER!5e0!3m2!1sen!2sin!4v1763645181175!5m2!1sen!2sin"
+                  width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+
+              <div class="col-lg-3 col-sm-6 col-xs-6" data-aos="fade-up" data-aos-duration="1200">
+                <div class="">
+                  <h5 class="fw-medium text--white tw-mb-8">
+                    <span class="lang-en">Location</span>
+                    <span class="lang-ta">இருப்பிடம்</span>
+                  </h5>
+                  <div class="d-flex align-items-center tw-gap-3">
+                    <span class="d-flex tw-text-3xl text-main-600">
+                      <img src="assets/images/icons/map.svg" alt="" />
+                    </span>
+                    <div class="">
+                      <p class="text-neutral-400 d-block mb-1">
+                        <span class="lang-en">No.11, Pammal Main Road, Pammal, Chennai - 600075, India<br />[1st Floor, Above KFC]</span>
+                        <span class="lang-ta">எண்.11, பம்மல் மெயின் ரோடு, பம்மல், சென்னை - 600075, இந்தியா<br />[முதல் தளம், KFCக்கு மேலே]</span>
+                      </p>
+                      <hr class="text-neutral-400" />
+                      <p class="text-neutral-400 d-block mb-1">
+                        <span class="lang-en">Time :<br /><strong>MON TO FRI</strong><br />11:00 AM - 10:00 PM<br /><br />
+                        <strong>SAT, SUN & FESTIVAL DAYS</strong><br /> 10:00 AM - 10:00 PM</span>
+                        <span class="lang-ta">நேரம் :<br /><strong>திங்கள் முதல் வெள்ளி வரை</strong><br />காலை 11:00 - இரவு 10:00<br /><br />
+                        <strong>சனி, ஞாயிறு & பண்டிகை நாட்கள்</strong><br /> காலை 10:00 - இரவு 10:00</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <h5 class="fw-medium text--white tw-mt-10 tw-mb-6">
+                    <span class="lang-en">Contact</span>
+                    <span class="lang-ta">தொடர்பு</span>
+                  </h5>
+                  <div class="d-flex align-items-center tw-gap-5 tw-mt-2">
+                    <span class="d-flex tw-text-3xl text-main-600">
+                      <img src="assets/images/icons/phone.svg" alt="" />
+                    </span>
+                    <div class="">
+                      <a href="tel:+916369946682"
+                        class="d-block mb-1 tw-text-2xl text-white hover-text-main-600 hover--translate-y-1 active--translate-y-scale-9">+91
+                        63699 46682</a>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center tw-gap-5 tw-mt-2">
+                    <span class="d-flex tw-text-3xl text-main-600">
+                      <img src="assets/images/thumbs/man.png" style="height: 150px;" alt="" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <!-- bottom Footer -->
+          <div class="border-top border-dashed border-neutral-600 border-0 tw-py-8">
+            <div class="container container-two">
+              <div class="d-flex align-items-center justify-content-between tw-gap-4 flex-wrap">
+                <p class="text--white text-line-1 fw-normal">
+                  <span class="lang-en">&copy; 2025. All rights reserved.</span>
+                  <span class="lang-ta">&copy; 2025. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
+                </p>
+                <ul class="d-flex align-items-center tw-gap-6">
+                  <li>
+                    <a href="#"
+                      class="text--white tw-text-2xl hover--translate-y-1 active--translate-y-scale-9 d-flex align-items-center tw-gap-205 hover-text-white">
+                      <span class="text-main-600 d-flex">
+                        <i class="ph-fill ph-facebook-logo"></i>
+                      </span>
+                      <span class="tw-text-base">
+                        <span class="lang-en">Facebook</span>
+                        <span class="lang-ta">ஃபேஸ்புக்</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      class="text--white tw-text-2xl hover--translate-y-1 active--translate-y-scale-9 d-flex align-items-center tw-gap-205 hover-text-white">
+                      <span class="text-main-600 d-flex">
+                        <i class="ph-fill ph-twitter-logo"></i>
+                      </span>
+                      <span class="tw-text-base">
+                        <span class="lang-en">Twitter</span>
+                        <span class="lang-ta">ட்விட்டர்</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      class="text--white tw-text-2xl hover--translate-y-1 active--translate-y-scale-9 d-flex align-items-center tw-gap-205 hover-text-white">
+                      <span class="text-main-600 d-flex">
+                        <i class="ph-fill ph-instagram-logo"></i>
+                      </span>
+                      <span class="tw-text-base">
+                        <span class="lang-en">Instagram</span>
+                        <span class="lang-ta">இன்ஸ்டாகிராம்</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      class="text--white tw-text-2xl hover--translate-y-1 active--translate-y-scale-9 d-flex align-items-center tw-gap-205 hover-text-white">
+                      <span class="text-main-600 d-flex">
+                        <i class="ph-fill ph-pinterest-logo"></i>
+                      </span>
+                      <span class="tw-text-base">
+                        <span class="lang-en">Pinterest</span>
+                        <span class="lang-ta">பின்டெரெஸ்ட்</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- ==================== Footer End Here ==================== -->
+    </div>
+  </div>
+
+  <!-- Jquery js -->
+  <script src="assets/js/jquery-3.7.1.min.js"></script>
+  <!-- phosphor Js -->
+  <script src="assets/js/phosphor-icon.js"></script>
+  <!-- Bootstrap Bundle Js -->
+  <script src="assets/js/boostrap.bundle.min.js"></script>
+
+  <!-- GSAP js -->
+  <script src="assets/js/gsap.min.js"></script>
+  <!-- Scroll Trigger -->
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <!-- ScrollSmoother -->
+  <script src="assets/js/ScrollSmoother.min.js"></script>
+  <!-- SplitText -->
+  <script src="assets/js/SplitText.min.js"></script>
+  <!-- custom GSAP -->
+  <script src="assets/js/custom-gsap.js"></script>
+
+  <!-- aos Js -->
+  <script src="assets/js/aos.js"></script>
+  <!-- counter up Js -->
+  <script src="assets/js/counterup.min.js"></script>
+  <!-- swiper Js -->
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <!-- Marquee js -->
+  <script src="assets/js/jquery.marquee.min.js"></script>
+  <!-- magnific js -->
+  <script src="assets/js/magnific-popup.min.js"></script>
+
+  <!-- main js -->
+  <script src="assets/js/main.js"></script>
+
+  <a href="https://wa.me/916369946682?text=Hi%20Daman%20Fun%20Game%20Center!%20I%20want%20to%20know%20more%20about%20your%20games%20and%20offers."
+    target="_blank"
+    style="position:fixed;width:60px;height:60px;top:20px;right:20px;background-color:#25D366;color:white;border-radius:50%;text-align:center;font-size:30px;box-shadow:2px 2px 5px rgba(0,0,0,0.3);z-index:1000;">
+
+    <i class="ph-fill ph-whatsapp-logo" style="line-height:60px;"></i>
+  </a>
+
+  <!-- Include Font Awesome for the icon -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+
+</html>

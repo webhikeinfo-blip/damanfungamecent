@@ -1,0 +1,61 @@
+# ============================================================
+# TEMPLATE — one self-contained PHP/Apache site on the shared infra.
+# Copy to websites/<slug>/ (or let scripts/scaffold-site.sh do it).
+#
+# RULES (mirror vps-infra/projects/_template):
+#   1. Join the external shared-network — no host ports in production.
+#   2. UNIQUE container_name == site slug; UNIQUE compose project name.
+#   3. Reach the shared DB by hostname "mysql" with a per-site DB+user.
+#   4. The shared edge nginx terminates TLS and proxies <domain> -> web:80.
+# All ${VARS} come from this folder's .env (see .env.example).
+# ============================================================
+name: ${SITE_SLUG}
+
+networks:
+  shared-network:
+    external: true
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.2}
+    image: site/${SITE_SLUG}:latest
+    container_name: ${SITE_SLUG}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Generic vars; map these into each app's own config file as needed.
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - ./public_html:/var/www/html          # site content (host-owned = easy backup/edit)
+      - ./logs/apache:/var/log/apache2        # access/error/php logs on host
+    networks: [shared-network]
+    # --- Access NOW: publish a unique host port -> reach at http://<VPS_IP>:${HTTP_PORT}
+    #     Access LATER: set BIND_ADDR=127.0.0.1 and front with nginx+TLS (domain mode).
+    ports:
+      - "${BIND_ADDR:-0.0.0.0}:${HTTP_PORT}:80"
+    # --- Docker security hardening ---
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add:  [CHOWN, SETUID, SETGID, NET_BIND_SERVICE, DAC_OVERRIDE]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
